@@ -22,7 +22,7 @@ Use linked records when a long response, several defects or repeated incidents n
 
 ## Structure and template
 
-Include status/impact, evidence-backed timeline, response/recovery checks, causes/unknowns, lessons, and follow-up actions.
+Include status/impact, evidence-backed timeline, response/recovery checks, causes/unknowns, lessons, class and prevention, and follow-up actions.
 
 ```md
 # [Service] [Observed incident]
@@ -36,6 +36,10 @@ Include status/impact, evidence-backed timeline, response/recovery checks, cause
 [Actions and observable recovery checks]
 ## Causes and lessons
 [Known trigger/contributing conditions, unknown cause, useful lessons]
+## Class and prevention
+Class: [What other instances would look like.]
+Prevention: [The check, test, rule or deletion that stops the class, as a file path.]
+Measured by: [The prevention run on the original instance and on a planted sibling (another file, name or shape), with each result.]
 ## Follow-up
 | Action | Owner | Acceptance criteria / link |
 | --- | --- | --- |

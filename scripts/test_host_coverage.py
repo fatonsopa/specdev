@@ -88,14 +88,14 @@ class HostCoverageTests(unittest.TestCase):
 
     def test_one_record_can_satisfy_both_structures_without_weakening_either(self):
         bug = sample('bug_report')
-        incident = sample('incident').split('\n', 1)[1]
+        incident = sample('incident').split('\n', 1)[1].replace('## Class and prevention', '### Class and prevention', 1)
         combined = bug + '\n' + incident
         self.assertTrue(validate(combined, 'bug_report')['passed'])
         self.assertTrue(validate(combined, 'incident')['passed'])
         print(json.dumps({'provenance': {'kind': 'authored_control', 'source': 'Complete authored combined record checked against both existing structures; not real semantic performance'}, 'events': [{'phase': 'validate', 'evidence': 'Both full structural checks passed on the same bytes.'}]}))
 
     def test_incident_sections_cannot_replace_required_defect_information(self):
-        combined = sample('bug_report') + '\n' + sample('incident').split('\n', 1)[1]
+        combined = sample('bug_report') + '\n' + sample('incident').split('\n', 1)[1].replace('## Class and prevention', '### Class and prevention', 1)
         for title in ['Expected result', 'Actual result', 'How to reproduce', 'Relevant files']:
             with self.subTest(section=title):
                 changed = combined.replace('## ' + title, title, 1)
@@ -105,7 +105,7 @@ class HostCoverageTests(unittest.TestCase):
     def test_draft_structure_command_rejects_missing_evidence_and_accepts_a_combined_record(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'draft.md'
-            combined = sample('bug_report') + '\n' + sample('incident').split('\n', 1)[1]
+            combined = sample('bug_report') + '\n' + sample('incident').split('\n', 1)[1].replace('## Class and prevention', '### Class and prevention', 1)
             path.write_text(combined.replace('## Evidence', 'Evidence', 1))
             cmd = [sys.executable, str(ROOT / 'scripts/check_document.py'), str(path), '--kind', 'bug_report']
             invalid = subprocess.run(cmd, text=True, capture_output=True)

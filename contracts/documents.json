@@ -147,6 +147,14 @@
           "required": true
         },
         {
+          "id": "Class and prevention",
+          "level": 2,
+          "labels": [
+            "Class and prevention"
+          ],
+          "required": true
+        },
+        {
           "id": "Prerequisites",
           "level": 2,
           "labels": [
@@ -1169,6 +1177,14 @@
           "level": 2,
           "labels": [
             "Causes and lessons"
+          ],
+          "required": true
+        },
+        {
+          "id": "Class and prevention",
+          "level": 2,
+          "labels": [
+            "Class and prevention"
           ],
           "required": true
         },

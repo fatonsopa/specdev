@@ -17,7 +17,7 @@ A bug report records an observed failure so a developer can investigate it, repr
 
 A Bug Report (BR) investigates defective behavior. If that defect also causes a disruptive event, use [Incident Report (IR)](incident_report.md) for impact, timeline, response, recovery and lessons. A verified recovery is not evidence that the permanent defect was fixed. A bug found during QA may need only a Bug Report (BR).
 
-For one small event tied to one defect, keep a combined record in the same task or document when useful. Preserve every required defect section and add the relevant incident information from the other reference. In particular, Timeline and evidence does not replace Evidence; keep the Evidence section and link the shared timeline or artifacts. Keep shared evidence in one place, and distinguish service recovery from defect verification. Use linked records for longer response histories, multiple defects or repeated events. Keep the two reference files and their responsibilities separate.
+For one small event tied to one defect, keep a combined record in the same task or document when useful. Preserve every required defect section and add the relevant incident information from the other reference. In particular, Timeline and evidence does not replace Evidence; keep the Evidence section and link the shared timeline or artifacts. Keep one Class and prevention section for the shared defect. Keep shared evidence in one place, and distinguish service recovery from defect verification. Use linked records for longer response histories, multiple defects or repeated events. Keep the two reference files and their responsibilities separate.
 
 ## Structure
 
@@ -37,6 +37,7 @@ Use the following sections for a complete report. Keep **Expected result** and *
 | Evidence | Available or inspected artifacts and observations, their provenance, and what they demonstrate. Missing attachments mean none were provided; they do not establish that none were captured. |
 | Relevant files | Verified or attributed paths/symbols and why they matter, or an explicit repository-access limitation. |
 | Verification | Planned original-failure and regression checks linked to expected behavior; distinguish completed results from checks still needed. |
+| Class and prevention | Required. The defect's class (what other instances would look like: another file, name or shape), the prevention that stops the whole class (a check, test, rule or deletion, named as a file), and "Measured by": the prevention run on the original instance and on a planted sibling, an instance different from the one that occurred, with both results. A fix of the one instance is not done. |
 | Additional context | Optional related work, open questions, or clearly labeled hypotheses. |
 
 For data failures, show a small input/expected/actual comparison. For performance, retain sample counts, units, conditions, and any supplied baseline; measurements alone do not establish a regression. A missing screenshot, log, source path, or reproduction must remain an honest gap rather than invented evidence.
@@ -81,6 +82,11 @@ For data failures, show a small input/expected/actual comparison. For performanc
 
 ## Verification
 [Original failure and relevant regression checks; actual execution status.]
+
+## Class and prevention
+Class: [What other instances would look like.]
+Prevention: [The check, test, rule or deletion that stops the class, as a file path.]
+Measured by: [The prevention run on the original instance and on a planted sibling (another file, name or shape), with each result.]
 
 ## Additional context
 [Optional related work, open questions, or labeled hypotheses.]

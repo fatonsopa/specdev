@@ -30,6 +30,12 @@ An acceptance criterion should let the implementer and the tester picture the sa
 - Before: "partial or uncertain writes stop and are reported honestly."
 - After: "After the first request that fails or returns no response, no further batches are sent, and the administrator sees separate counts of confirmed, unresolved and unattempted rows. Before any retry is offered, the page reads the saved state of the unresolved rows; the administrator decides whether to retry."
 
+### Name how each criterion is measured
+
+Each acceptance criterion names its measure in a sentence beginning "Measured by". The measure is either the population, a command or list naming every item the criterion covers, with the rule each item meets, or the command whose output shows the result. A criterion such as "a reviewer finds no X" is open, because no one can list what the reviewer did not find. Restate it over a named population: "Every file under `docs/` links only to files that exist. Measured by `check_links.py docs/`, which lists none broken."
+
+When a criterion sorts items into kinds, such as keep or delete, or harmful or not, define each kind in the task before the work starts. Give one example on each side of the line. Whoever does the work and whoever reviews it then judge by the same definition. A kind left undefined gets a new definition at each review, so the review never ends. Write the examples in the criterion: "An example that is <kind>: …. An example that is not: …."
+
 Keep the neighboring conditions, such as limits, permissions and refreshes, and don't add guarantees the source doesn't make. A criterion that is already clear needs no rewrite.
 
 ## Task types and titles
@@ -73,8 +79,9 @@ Tests and verification can be sections or comments in the task: use [Test Specif
 [For a child task, link the governing story criterion. For standalone work, give its direct authority and intended behavior.]
 
 ## Acceptance criteria
-- [Observable result tied to the specification.]
-- [A relevant failure or boundary case.]
+- [Observable result tied to the specification. Measured by [the command, or the population and the rule each item meets].]
+- [A relevant failure or boundary case. Measured by [the command or population].]
+- [When the criterion judges items into kinds: the rule for each kind. An example that is <kind>: …. An example that is not: …. Measured by [the command or population].]
 
 ## Relevant files
 [Verified or attributed paths and why they matter, when useful.]

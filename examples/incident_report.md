@@ -41,6 +41,14 @@ The original interaction check asserted the partial message and stopped further 
 
 The response was helped by retained request order, changed-row counts, and actor history. These let responders distinguish stale display state from failed persistence. Preserve that evidence before retrying or choosing a data repair.
 
+## Class and prevention
+
+Class: a bulk action whose page invalidation runs only on the full-success branch, so any other partial outcome (rejected later batch, lost response after commit, an unattempted remainder) leaves counts or selection stale, for any bulk operation in the administration pages.
+
+Prevention: `tests/admin/bulk-page-state.test.ts` runs every bulk action through each outcome and asserts rows, counts and selection after it, not only the dialog text.
+
+Measured by: on the original instance (category change, rejected second batch) the test fails on candidate 1 with the stale count and passes on candidate 2. On a planted sibling, a bulk verification change with a lost response after commit, it fails on candidate 1 and passes on candidate 2.
+
 ## Follow-up
 
 | Action | Owner | Acceptance criteria |

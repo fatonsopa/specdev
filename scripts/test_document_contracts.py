@@ -69,12 +69,71 @@ class DocumentContractTests(unittest.TestCase):
                 duplicated = text.replace("# Example document\n", "# Example document\n\nType: " + name + "\n", 1)
                 self.assertIn("Keep task type in tracker metadata, outside the task text.", validate(duplicated, kind)["findings"])
 
+    def test_task_criteria_name_their_measure(self):
+        base = sample("task_improvement")
+        section = "## Acceptance criteria\n\nA source-supported explanation for this section."
+        self.assertIn(section, base)
+        planted = base.replace(section, "## Acceptance criteria\n\n- A reviewer finds no stale link.\n2. Every link resolves. Measured by `check_links.py`, which lists none broken.")
+        for kind in ("task_improvement", "task_feature"):
+            failed = validate(planted, kind)
+            self.assertFalse(failed["passed"])
+            self.assertEqual([f for f in failed["findings"] if "Measured by" in f], ['Acceptance criterion has no "Measured by": A reviewer finds no stale link.'])
+        fixed = planted.replace("stale link.", "stale link. Measured by `check_links.py` over `docs/*.md`.", 1)
+        self.assertTrue(validate(fixed, "task_improvement")["passed"])
+
+    def test_judgement_criteria_give_an_example_on_each_side(self):
+        base = sample("task_improvement")
+        section = "## Acceptance criteria\n\nA source-supported explanation for this section."
+        planted = base.replace(section, "## Acceptance criteria\n\n- A reviewer judges each file as keep or delete. Measured by `review.py`, which lists each file with its kind.")
+        for kind in ("task_improvement", "task_feature"):
+            failed = validate(planted, kind)
+            self.assertFalse(failed["passed"])
+            self.assertEqual(len([f for f in failed["findings"] if "An example that is" in f]), 1)
+        fixed = planted.replace("as keep or delete.", "as keep or delete. An example that is keep: a file `main.py` that is imported. An example that is not: a file `old.py` that nothing imports.")
+        self.assertTrue(validate(fixed, "task_improvement")["passed"])
+
+    def test_a_measure_names_a_fixed_population_or_command(self):
+        base = sample("task_improvement")
+        section = "## Acceptance criteria\n\nA source-supported explanation for this section."
+        for measure in ("Measured by `check.py <folder>`, which lists none broken.", "Measured by a check of 20 files taken at random.", "Measured by `ls docs | shuf -n 5`, which lists none broken."):
+            failed = validate(base.replace(section, "## Acceptance criteria\n\n- Every link resolves. " + measure), "task_improvement")
+            self.assertFalse(failed["passed"], measure)
+            self.assertEqual(len([f for f in failed["findings"] if "names no fixed population" in f]), 1, measure)
+        fixed = base.replace(section, "## Acceptance criteria\n\n- Every link resolves. Measured by `check_links.py docs/`, which lists none broken.")
+        self.assertTrue(validate(fixed, "task_improvement")["passed"])
+
+    def test_judgement_is_triggered_by_the_verb_or_sorting(self):
+        base = sample("task_improvement")
+        section = "## Acceptance criteria\n\nA source-supported explanation for this section."
+        for wording in ("A reviewer judges each file.", "Each file was judged.", "The script sorts each file.", "Each file is sorted into a folder."):
+            failed = validate(base.replace(section, f"## Acceptance criteria\n\n- {wording} Measured by `review.py`, which lists each file."), "task_improvement")
+            self.assertEqual(len([f for f in failed["findings"] if "An example that is" in f]), 1, wording)
+        for wording in ("A judgement table lists each file.", "Each review keeps its verdict.", "The script lists each file in order."):
+            ok = validate(base.replace(section, f"## Acceptance criteria\n\n- {wording} Measured by `review.py`, which lists each file."), "task_improvement")
+            self.assertEqual([f for f in ok["findings"] if "An example that is" in f], [], wording)
+
     def test_quoted_type_literals_are_preserved_as_task_evidence(self):
         original = sample("task_bug")
         quoted = "```text\nType: Bug\n```\n"
         for text in (original + "\n" + quoted, original.replace("## Description", quoted + "\n## Description", 1)):
             with self.subTest(text=text):
                 self.assertTrue(validate(text, "task_bug")["passed"])
+
+    def test_a_bug_or_incident_report_without_class_and_prevention_is_refused(self):
+        for kind in ("bug_report", "incident"):
+            with self.subTest(kind=kind):
+                with_section = sample(kind)
+                self.assertIn("## Class and prevention", with_section)
+                planted = re.sub(r"\n## Class and prevention\n.*?(?=\n## |\Z)", "", with_section, flags=re.S)
+                self.assertNotIn("Class and prevention", planted)
+                refused = validate(planted, kind)
+                self.assertFalse(refused["passed"])
+                self.assertTrue(any("Class and prevention" in f for f in refused["findings"]), refused["findings"])
+                self.assertTrue(validate(with_section, kind)["passed"])
+        for name in ("bug_report", "incident_report"):
+            example = (ROOT / "examples" / f"{name}.md").read_text()
+            self.assertIn("\n## Class and prevention\n", example)
+            self.assertIn("Measured by:", example)
 
     def test_catalog_and_contracts_cover_the_same_outputs(self):
         catalog = json.loads((ROOT / "evals/catalog.json").read_text())

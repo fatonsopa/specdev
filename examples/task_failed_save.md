@@ -18,9 +18,9 @@ One row's inline save failure. Bulk changes, category clearing and successful sa
 
 ## Acceptance criteria
 
-- Given a row in edit mode with a selected category, when the save request fails, an error appears at that row.
-- The row stays in edit mode with the same category still selected.
-- No success message appears, and the row's displayed category is unchanged.
+- Given a row in edit mode with a selected category, when the save request fails, an error appears at that row. Measured by the failed-save test, which reads the row after the failed request.
+- The row stays in edit mode with the same category still selected. Measured by the failed-save test, which reads the row after the failed request.
+- No success message appears, and the row's displayed category is unchanged. Measured by the failed-save test, which reads the row after the failed request.
 
 ## Relevant files
 

@@ -51,3 +51,11 @@ These locations come from the supplied baseline investigation. The existing inne
 ## Verification
 
 T03 must return U3, U3H, and US for active Review, four expected Pending rows, and the six existing All rows. T06 must show matching list/count/ID populations. Repeat after the read-contract change.
+
+## Class and prevention
+
+Class: a listing predicate that inner-joins an optional aggregate (citations, notes, tags) and so drops every active website that lacks that aggregate, whichever table or state filter is involved.
+
+Prevention: `tests/admin/listing-population.test.ts` compares each listing's returned IDs with a direct read of its state filter, over a fixture that holds each optional aggregate present and absent.
+
+Measured by: on the original instance (parked, no citation aggregate, U3H) the test fails at the baseline with U3H missing and passes after the read-contract change. On a planted sibling, an unverified website with no notes aggregate listed through the notes join, it fails the same way and passes once the join is outer.

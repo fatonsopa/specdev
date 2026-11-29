@@ -219,6 +219,30 @@ def parent_errors(text, parents):
     return errors
 
 
+JUDGES = r"\b(?:judge[ds]?|sorts|sorted into)\b"
+
+
+def unmeasured_criteria(nodes):
+    """Name each top-level bullet or numbered criterion of Acceptance criteria that lacks "Measured by", or judges items without an example on each side of the line."""
+    errors = []
+    for node in nodes:
+        if node["level"] != 2 or normalized(node["title"]) != "acceptance criteria":
+            continue
+        items = [(len(m[1]), m[2]) for line in node["body"].splitlines() if (m := re.match(r"^(\s*)(?:[-*+]|\d+[.)])\s+(.*)$", line))]
+        top = min((indent for indent, _ in items), default=0)
+        criteria = []
+        for line in node["body"].splitlines():
+            m = re.match(r"^(\s*)(?:[-*+]|\d+[.)])\s+(.*)$", line)
+            if m and len(m[1]) == top:
+                criteria.append(m[2])
+            elif criteria and line.strip():
+                criteria[-1] += " " + line.strip()
+        errors.extend(f'Acceptance criterion has no "Measured by": {text[:80]}' for text in criteria if "Measured by" not in text)
+        errors.extend(f'The measure names no fixed population or command, for it holds a placeholder, "at random" or shuf: {m[0][:80]}' for text in criteria for m in [re.search(r"Measured by.*?(?:\.(?:\s|$)|$)", text)] if m and re.search(r"<[^<>\n]+>|\bat random\b|\bshuf\b", m[0], re.I))
+        errors.extend(f'Judgement criterion lacks "An example that is" and "An example that is not": {text[:80]}' for text in criteria if re.search(JUDGES, text, re.I) and not all(phrase in text.lower() for phrase in ("an example that is", "an example that is not")))
+    return errors
+
+
 def validate(text, kind, operation="create", scope="complete", context=None, contracts=None):
     context = context or {}
     data = contracts or load_contracts()
@@ -308,6 +332,8 @@ def validate(text, kind, operation="create", scope="complete", context=None, con
         for index, node in enumerate(nodes):
             if node["parent"] is not None and node["level"] > nodes[node["parent"]]["level"] + 1:
                 errors.append(f"Heading level skips its parent at line {node['line']}.")
+        if contract.get("profile") == "task":
+            errors.extend(unmeasured_criteria(nodes))
         if contract.get("task_type"):
             first_section = next((node["line"] - 1 for node in nodes if node["level"] == 2), len(text.splitlines()))
             prose, fence = [], None
