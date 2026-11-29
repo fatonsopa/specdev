@@ -89,6 +89,9 @@ class DocumentContractTests(unittest.TestCase):
             failed = validate(planted, kind)
             self.assertFalse(failed["passed"])
             self.assertEqual(len([f for f in failed["findings"] if "An example that is" in f]), 1)
+        for one_side in ("An example that is keep: a file `main.py` that is imported.", "An example that is not: a file `old.py` that nothing imports."):
+            failed = validate(planted.replace("as keep or delete.", "as keep or delete. " + one_side), "task_improvement")
+            self.assertFalse(failed["passed"], one_side)
         fixed = planted.replace("as keep or delete.", "as keep or delete. An example that is keep: a file `main.py` that is imported. An example that is not: a file `old.py` that nothing imports.")
         self.assertTrue(validate(fixed, "task_improvement")["passed"])
 

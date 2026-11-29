@@ -239,7 +239,7 @@ def unmeasured_criteria(nodes):
                 criteria[-1] += " " + line.strip()
         errors.extend(f'Acceptance criterion has no "Measured by": {text[:80]}' for text in criteria if "Measured by" not in text)
         errors.extend(f'The measure names no fixed population or command, for it holds a placeholder, "at random" or shuf: {m[0][:80]}' for text in criteria for m in [re.search(r"Measured by.*?(?:\.(?:\s|$)|$)", text)] if m and re.search(r"<[^<>\n]+>|\bat random\b|\bshuf\b", m[0], re.I))
-        errors.extend(f'Judgement criterion lacks "An example that is" and "An example that is not": {text[:80]}' for text in criteria if re.search(JUDGES, text, re.I) and not all(phrase in text.lower() for phrase in ("an example that is", "an example that is not")))
+        errors.extend(f'Judgement criterion lacks "An example that is" and "An example that is not": {text[:80]}' for text in criteria if re.search(JUDGES, text, re.I) and not (re.search(r"\ban example that is\b(?! not\b)", text, re.I) and re.search(r"\ban example that is not\b", text, re.I)))   # "is not" holds "is": each side is matched on its own
     return errors
 
 
