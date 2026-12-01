@@ -66,8 +66,8 @@ class BootstrapTest(unittest.TestCase):
         calls = []
         self.module.build = lambda: calls.append("build")
         self.module.os.execv = lambda path, argv: calls.append(argv)
-        self.module.main(["scripts/x.py", "--flag"])
-        self.assertEqual(calls, [[str(self.module.PYTHON), "scripts/x.py", "--flag"]])
+        self.module.main(["scripts/<name>.py", "--flag"])
+        self.assertEqual(calls, [[str(self.module.PYTHON), "scripts/<name>.py", "--flag"]])
 
 
 if __name__ == "__main__":

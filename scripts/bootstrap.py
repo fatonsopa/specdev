@@ -1,7 +1,7 @@
 """Create or refresh the skill's .venv from the lock file, then optionally run a bundled script in it.
 
     python3 scripts/bootstrap.py                         create or refresh .venv, run nothing
-    python3 scripts/bootstrap.py scripts/X.py [ARGS...]  the same, then run scripts/X.py with .venv's Python
+    python3 scripts/bootstrap.py scripts/<name>.py [ARGS...]  the same, then run scripts/<name>.py with .venv's Python
 
 It uses uv when uv is on PATH, else the standard venv module and pip. A .venv whose lock stamp matches the
 lock file is left as it is, so a later call costs one hash. A .venv that is a link with no stamp, such as the
