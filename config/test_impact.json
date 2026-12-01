@@ -602,6 +602,18 @@
         "-p",
         "test_bootstrap.py"
       ]
+    },
+    "project-checks": {
+      "argv": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_project_checks.py"
+      ]
     }
   },
   "rules": [
@@ -1254,6 +1266,17 @@
       ],
       "tests": [
         "bootstrap"
+      ]
+    },
+    {
+      "paths": [
+        "scripts/project_checks.py",
+        "scripts/test_project_checks.py",
+        "scripts/validate_document.py",
+        "workflows/discover.md"
+      ],
+      "tests": [
+        "project-checks"
       ]
     }
   ],

@@ -12,6 +12,8 @@ Treat an answer already established by reliable sources as known. Do not ask the
 
 Separate current behavior, agreed requirements, constraints, proposals, and unresolved choices. Code establishes what is implemented; it does not automatically establish what a requested change should do. A known defect must not become a requirement by copying the code's behavior.
 
+A project can list the fact checks every one of its plans runs while it's written, in `.specdev/checks.json` at the project root: each check's `id`, `name`, `how` (the command or reading that settles it) and, optionally, the document `kinds` it applies to. Run each applicable check against the real system while you write, not after, and record its result in the request's `context.checks` as `{"id", "status", "evidence"}`, where status is `passed`, `not_applicable`, `failed` or `open` and evidence is the command and what it returned. Checked delivery reads the file from the working folder or the destination's folder upward, freezes the applicable checks into the session, and refuses a `ready` planning document while any applicable check has no result, isn't settled, or has no evidence. A draft may leave checks open. A failed check changes the plan, not the record: fix what it found, then run it again.
+
 Research a genuine knowledge gap before recommending a solution. Prefer authoritative documentation appropriate to the project's versions and constraints. Investigate local facts locally; external research cannot decide a product priority, budget, permission policy, or acceptable data loss. Record useful findings and their limits instead of presenting a general best practice as the user's decision.
 
 ## Ask in dependency order
