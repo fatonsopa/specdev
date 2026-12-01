@@ -24,7 +24,7 @@ Apply references/writing_style.md to every authored text surface, including diag
 
 When changing agent, skill or output-style guidance and examples, apply [the instruction-writing guide](references/agents_and_skills.md) and its [complete example](examples/agents_and_skills.md). Preserve host formats, shared-rule ownership and actual authority and evidence limits.
 
-Use the environment containing scripts/requirements-lock.txt. Run impacted test methods or modules while editing. The impact configuration owns the relevant integrity, regression, wording and example checks. Keep private review records and run snapshots outside the repository.
+Use the environment containing scripts/requirements-lock.txt; `python3 scripts/bootstrap.py` creates or refreshes it. Run impacted test methods or modules while editing. The impact configuration owns the relevant integrity, regression, wording and example checks. Keep private review records and run snapshots outside the repository.
 
 ## Execution records and retention
 

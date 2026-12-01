@@ -80,10 +80,11 @@ The normal destination is `~/.claude/skills/specdev`. Invoke `/specdev` in Claud
 Change to the installed folder printed by the installer, then run:
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r scripts/requirements-lock.txt
+python3 scripts/bootstrap.py
 .venv/bin/python scripts/smoke_check.py
 ```
+
+`scripts/bootstrap.py` creates `.venv` from `scripts/requirements-lock.txt`, with [uv](https://docs.astral.sh/uv/) when it's installed and otherwise with Python's `venv` and `pip`. It rebuilds `.venv` when the lock file changes and does nothing when `.venv` is current. A copy of the skill inside a project, and each worktree of that project, needs the same command once, because `.venv` isn't committed.
 
 The self-check reports `passed: true`. It checks installed resources and exercises the document gate; it does not establish writing quality across all future inputs.
 

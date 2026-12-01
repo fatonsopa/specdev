@@ -590,6 +590,18 @@
         "-p",
         "test_release.py"
       ]
+    },
+    "bootstrap": {
+      "argv": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_bootstrap.py"
+      ]
     }
   },
   "rules": [
@@ -1233,6 +1245,15 @@
       "tests": [
         "release",
         "integrity"
+      ]
+    },
+    {
+      "paths": [
+        "scripts/bootstrap.py",
+        "scripts/test_bootstrap.py"
+      ],
+      "tests": [
+        "bootstrap"
       ]
     }
   ],
