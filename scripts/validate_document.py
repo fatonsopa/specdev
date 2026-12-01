@@ -14,7 +14,6 @@ import time
 
 from document_contracts import ROOT, canonical_kind, digest, document_contract, headings, load_contracts, validate, validate_grade
 from planning_readiness import discovery_errors
-import project_checks
 from visual_contracts import check_syntax, diagram_blocks, embedded_source_errors
 from render_diagram import check_svg
 from diagram_components import explanation_errors, read_manifest
@@ -101,7 +100,7 @@ def prepare(request_file, session):
     if len({row["id"] for row in requirements}) != len(requirements):
         raise ValueError("Requirement IDs must be unique.")
     context = request.setdefault("context", {})
-    if not isinstance(context, dict) or set(context) - {"required_literals", "requirement_ids", "open_prerequisites", "decision_made", "edit_region", "discovery", "visuals", "instruction_format", "instruction_version", "rewrite_authorization", "coverage", "parents", "destination_requested", "checks"}:
+    if not isinstance(context, dict) or set(context) - {"required_literals", "requirement_ids", "open_prerequisites", "decision_made", "edit_region", "discovery", "visuals", "instruction_format", "instruction_version", "rewrite_authorization", "coverage", "parents", "destination_requested"}:
         raise ValueError("Unsupported document context.")
     rewrite_workflow.authorization(context)
     if 'instruction_format' in context and (request['kind'] != 'agent' or context['instruction_format'] not in contracts['documents']['agent']['instruction_formats']):
@@ -125,16 +124,6 @@ def prepare(request_file, session):
         problems = discovery_errors(context["discovery"], ids)
         if problems:
             raise ValueError(" ".join(problems))
-    checks_file = project_checks.find([Path.cwd(), request_file.parent / request["destination"], ROOT]) if planning else None
-    if checks_file:
-        checks = project_checks.load(checks_file)
-        status = context.get("discovery", {}).get("status", "ready")
-        problems = project_checks.errors(checks, context.get("checks"), request["kind"], status)
-        if problems:
-            raise ValueError(" ".join(problems))
-        request["project_checks"] = {"path": str(checks_file), "sha256": digest(checks_file.read_bytes()), "checks": project_checks.applicable(checks, request["kind"])}
-    elif "checks" in context:
-        raise ValueError("context.checks needs the project's .specdev/checks.json, and none was found.")
     if "visuals" in context:
         # Validate selection metadata here; the actual headings/notation are checked on the draft.
         selections = context["visuals"]
