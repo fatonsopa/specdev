@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fatonsopa/ai-technical-writer.git"
+    "url": "git+https://github.com/fatonsopa/specdev.git"
   },
   "bin": {
     "specdev": "bin/specdev.js"

@@ -70,4 +70,4 @@ Complete Product Requirements Document (PRD), Spec Driven Development document (
 - **An input, guide, or evaluator changed:** preserve the old evidence and prepare a new versioned session.
 - **A result remains pending:** obtain the required review. A high aggregate score cannot waive critical failures or missing coverage.
 
-For support, [open a GitHub issue](https://github.com/fatonsopa/ai-technical-writer/issues) with the skill version, host, sanitized input, expected result, actual result, and reproduction steps. Keep credentials and private project data out of public reports.
+For support, [open a GitHub issue](https://github.com/fatonsopa/specdev/issues) with the skill version, host, sanitized input, expected result, actual result, and reproduction steps. Keep credentials and private project data out of public reports.

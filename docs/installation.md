@@ -53,11 +53,11 @@ An external model CLI is optional. The native evaluation workflow uses the model
 ### Get the source
 
 ```sh
-git clone --branch docs/autonomous-implementation https://github.com/fatonsopa/ai-technical-writer.git technical-writer
-cd technical-writer
+git clone https://github.com/fatonsopa/specdev.git
+cd specdev
 ```
 
-You can also download and extract the repository ZIP, then open its `technical-writer` folder.
+You can also download and extract the repository ZIP, then open the extracted folder, `specdev-main`.
 
 ### Codex and ChatGPT desktop
 

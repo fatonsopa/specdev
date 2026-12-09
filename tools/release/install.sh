@@ -6,7 +6,7 @@
 # candidate before publication).
 set -eu
 
-repository=fatonsopa/ai-technical-writer
+repository=fatonsopa/specdev
 tag=${SPECDEV_VERSION:-latest}
 prefix=${SPECDEV_PREFIX:-$HOME/.local}
 root=$prefix/share/specdev

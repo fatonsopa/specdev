@@ -132,6 +132,16 @@ class RenameInstallTests(unittest.TestCase):
         self.assertTrue(Path(result["legacy"]["previous_installation"], "scripts/validate_document.py").is_file())
         self.assertIn("specdev legacy entry", (old / "SKILL.md").read_text())
 
+    def test_an_install_from_the_former_repository_is_backed_up(self):
+        from install_skill import FORMER_REPOSITORY, REPOSITORY
+        old = self.home / ".claude/skills/technical-writer"
+        install(ROOT, "claude-code", old)
+        readme = old / "README.md"
+        readme.write_text(readme.read_text().replace(REPOSITORY, FORMER_REPOSITORY))
+        result = install(ROOT, "claude-code")
+        self.assertEqual(result["legacy"]["status"], "replaced")
+        self.assertIn("specdev legacy entry", (old / "SKILL.md").read_text())
+
     def test_backups_from_both_hosts_stay_separate(self):
         for host, base in (("codex", ".agents/skills"), ("claude-code", ".claude/skills")):
             install(ROOT, host, self.home / base / "technical-writer")

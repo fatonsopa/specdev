@@ -11,7 +11,8 @@ import sys
 from repository_files import ROOT, copy_repository, skill_name
 
 LEGACY = "technical-writer"
-REPOSITORY = "github.com/fatonsopa/ai-technical-writer"
+REPOSITORY = "github.com/fatonsopa/specdev"
+FORMER_REPOSITORY = f"github.com/fatonsopa/ai-{LEGACY}"
 LEGACY_MARKER = "<!-- specdev legacy entry -->"
 
 
@@ -22,7 +23,7 @@ class Collision(ValueError):
 def is_this_skill(folder):
     """An installation of this repository, under either name."""
     readme = Path(folder) / "README.md"
-    return (Path(folder) / "scripts/validate_document.py").is_file() and readme.is_file() and REPOSITORY in readme.read_text()
+    return (Path(folder) / "scripts/validate_document.py").is_file() and readme.is_file() and any(name in readme.read_text() for name in (REPOSITORY, FORMER_REPOSITORY))
 
 
 def legacy_entry(target):
