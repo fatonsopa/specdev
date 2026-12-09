@@ -36,8 +36,8 @@ Use the following sections for a complete report. Keep **Expected result** and *
 | Severity and impact | Known affected users/operations, scope, workaround, and a supported severity assessment; do not invent a rating or priority. |
 | Evidence | Available or inspected artifacts and observations, their provenance, and what they demonstrate. Missing attachments mean none were provided; they do not establish that none were captured. |
 | Relevant files | Verified or attributed paths/symbols and why they matter, or an explicit repository-access limitation. |
-| Verification | Planned original-failure and regression checks linked to expected behavior; distinguish completed results from checks still needed. |
-| Class and prevention | Required. The defect's class (what other instances would look like: another file, name or shape), the prevention that stops the whole class (a check, test, rule or deletion, named as a file), and "Measured by": the prevention run on the original instance and on a planted sibling, an instance different from the one that occurred, with both results. A fix of the one instance is not done. |
+| Verification | Planned original-failure checks, and regression checks where the defect is in behavior that already existed, linked to expected behavior. A guard added to prevent a mistake in how work was done is checked against the original instance and needs no regression check. Distinguish completed results from checks still needed. In a Bug task (`task_bug`), write each check as a bullet that ends with "Measured by" and the test or command that shows it, as a task's acceptance criterion does; `scripts/check_document.py --kind task_bug` names each check that lacks it. A standalone Bug Report (BR) (`bug_report`) keeps its free form. |
+| Class and prevention | Required. The defect's class (what other instances would look like: another file, name or shape), the prevention that stops the whole class (a check, test, rule or deletion, named as a file), and "Measured by": the prevention run on the original instance, the one that occurred, with its result. A fix of the one instance is not done. |
 | Additional context | Optional related work, open questions, or clearly labeled hypotheses. |
 
 For data failures, show a small input/expected/actual comparison. For performance, retain sample counts, units, conditions, and any supplied baseline; measurements alone do not establish a regression. A missing screenshot, log, source path, or reproduction must remain an honest gap rather than invented evidence.
@@ -86,7 +86,7 @@ For data failures, show a small input/expected/actual comparison. For performanc
 ## Class and prevention
 Class: [What other instances would look like.]
 Prevention: [The check, test, rule or deletion that stops the class, as a file path.]
-Measured by: [The prevention run on the original instance and on a planted sibling (another file, name or shape), with each result.]
+Measured by: [The prevention run on the original instance, with its result.]
 
 ## Additional context
 [Optional related work, open questions, or labeled hypotheses.]

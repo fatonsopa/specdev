@@ -47,7 +47,7 @@ Class: a bulk action whose page invalidation runs only on the full-success branc
 
 Prevention: `tests/admin/bulk-page-state.test.ts` runs every bulk action through each outcome and asserts rows, counts and selection after it, not only the dialog text.
 
-Measured by: on the original instance (category change, rejected second batch) the test fails on candidate 1 with the stale count and passes on candidate 2. On a planted sibling, a bulk verification change with a lost response after commit, it fails on candidate 1 and passes on candidate 2.
+Measured by: on the original instance (category change, rejected second batch) the test fails on candidate 1 with the stale count and passes on candidate 2.
 
 ## Follow-up
 

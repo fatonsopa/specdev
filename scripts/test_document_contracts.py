@@ -81,6 +81,19 @@ class DocumentContractTests(unittest.TestCase):
         fixed = planted.replace("stale link.", "stale link. Measured by `check_links.py` over `docs/*.md`.", 1)
         self.assertTrue(validate(fixed, "task_improvement")["passed"])
 
+    def test_a_bug_tasks_verification_checks_name_their_measure(self):
+        base = sample("task_bug")
+        section = "## Verification\n\nA source-supported explanation for this section."
+        self.assertIn(section, base)
+        planted = base.replace(section, "## Verification\n\n- The export keeps every row.\n- The old file fails before the fix. Measured by `export.test.py`, which fails on the old code.")
+        failed = validate(planted, "task_bug")
+        self.assertFalse(failed["passed"])
+        self.assertEqual([f for f in failed["findings"] if "Measured by" in f], ['Verification check has no "Measured by": The export keeps every row.'])
+        fixed = planted.replace("every row.", "every row. Measured by `export.test.py` over `fixtures/rows.csv`.", 1)
+        self.assertTrue(validate(fixed, "task_bug")["passed"])
+        report = planted.replace("# Example document", "# Export drops rows", 1)
+        self.assertEqual([f for f in validate(report, "bug_report")["findings"] if "Measured by" in f], [])
+
     def test_judgement_criteria_give_an_example_on_each_side(self):
         base = sample("task_improvement")
         section = "## Acceptance criteria\n\nA source-supported explanation for this section."

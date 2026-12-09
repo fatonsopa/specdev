@@ -222,11 +222,11 @@ def parent_errors(text, parents):
 JUDGES = r"\b(?:judge[ds]?|sorts|sorted into)\b"
 
 
-def unmeasured_criteria(nodes):
-    """Name each top-level bullet or numbered criterion of Acceptance criteria that lacks "Measured by", or judges items without an example on each side of the line."""
+def unmeasured_criteria(nodes, section="Acceptance criteria", label="Acceptance criterion"):
+    """Name each top-level bullet or numbered criterion of `section` that lacks "Measured by", or judges items without an example on each side of the line. A task's section is Acceptance criteria; a task_bug's is Verification, whose checks are its criteria."""
     errors = []
     for node in nodes:
-        if node["level"] != 2 or normalized(node["title"]) != "acceptance criteria":
+        if node["level"] != 2 or normalized(node["title"]) != normalized(section):
             continue
         items = [(len(m[1]), m[2]) for line in node["body"].splitlines() if (m := re.match(r"^(\s*)(?:[-*+]|\d+[.)])\s+(.*)$", line))]
         top = min((indent for indent, _ in items), default=0)
@@ -237,7 +237,7 @@ def unmeasured_criteria(nodes):
                 criteria.append(m[2])
             elif criteria and line.strip():
                 criteria[-1] += " " + line.strip()
-        errors.extend(f'Acceptance criterion has no "Measured by": {text[:80]}' for text in criteria if "Measured by" not in text)
+        errors.extend(f'{label} has no "Measured by": {text[:80]}' for text in criteria if "Measured by" not in text)
         errors.extend(f'The measure names no fixed population or command, for it holds a placeholder, "at random" or shuf: {m[0][:80]}' for text in criteria for m in [re.search(r"Measured by.*?(?:\.(?:\s|$)|$)", text)] if m and re.search(r"<[^<>\n]+>|\bat random\b|\bshuf\b", m[0], re.I))
         errors.extend(f'Judgement criterion lacks "An example that is" and "An example that is not": {text[:80]}' for text in criteria if re.search(JUDGES, text, re.I) and not (re.search(r"\ban example that is\b(?! not\b)", text, re.I) and re.search(r"\ban example that is not\b", text, re.I)))   # "is not" holds "is": each side is matched on its own
     return errors
@@ -334,6 +334,8 @@ def validate(text, kind, operation="create", scope="complete", context=None, con
                 errors.append(f"Heading level skips its parent at line {node['line']}.")
         if contract.get("profile") == "task":
             errors.extend(unmeasured_criteria(nodes))
+        elif kind == "task_bug":
+            errors.extend(unmeasured_criteria(nodes, "Verification", "Verification check"))
         if contract.get("task_type"):
             first_section = next((node["line"] - 1 for node in nodes if node["level"] == 2), len(text.splitlines()))
             prose, fence = [], None

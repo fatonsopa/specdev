@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# @data: CLAUDE.md .claude/skills/specdev/SKILL.md .claude/standards/*.md .claude/skills/specdev/references/*.md
+# @data: !.claude/standards/*/* !.claude/skills/specdev/references/*/*
 """Tests for zero_loss.py: a rewrite that loses a rule or a fact fails; one that accounts for every rule passes.
 
 Each group runs on its own and reports PASS or FAIL, so one broken group does not hide the others. The groups F1 to F6

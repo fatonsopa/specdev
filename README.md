@@ -64,11 +64,12 @@ Inside a change, the task list is one file, `tasks.md`. Each numbered item names
 You need macOS, Linux or WSL, with Python 3.11 or later and Node.js 22.20.0 or later.
 
 ```sh
-curl -fsSL https://github.com/fatonsopa/ai-technical-writer/releases/latest/download/install.sh | sh
-specdev host init --tools codex,claude
+git clone https://github.com/fatonsopa/specdev.git
+cd specdev
+python3 scripts/install_skill.py --host claude-code
 ```
 
-The first line installs SpecDev after checking the download against the release checksums. The second adds it to Codex and Claude Code; leave out the one you don't use. [Update or remove SpecDev](docs/installation.md#update-or-remove-specdev)
+The last line adds SpecDev to Claude Code; use `--host codex` for Codex. The installer prints the folder it installed to, where you then set up the Python environment once. SpecDev has no GitHub release yet, so it installs from the source. [Set up the Python environment](docs/installation.md#set-up-the-python-environment) · [Update or remove SpecDev](docs/installation.md#update-or-remove-specdev)
 
 ## Using it
 
@@ -146,7 +147,7 @@ Two more commands add to any document:
 
 ## Support
 
-[Fix a setup or writing problem](docs/writing.md#limits-and-help) or [report an issue](https://github.com/fatonsopa/ai-technical-writer/issues).
+[Fix a setup or writing problem](docs/writing.md#limits-and-help) or [report an issue](https://github.com/fatonsopa/specdev/issues).
 
 ## Development
 

@@ -58,4 +58,4 @@ Class: a listing predicate that inner-joins an optional aggregate (citations, no
 
 Prevention: `tests/admin/listing-population.test.ts` compares each listing's returned IDs with a direct read of its state filter, over a fixture that holds each optional aggregate present and absent.
 
-Measured by: on the original instance (parked, no citation aggregate, U3H) the test fails at the baseline with U3H missing and passes after the read-contract change. On a planted sibling, an unverified website with no notes aggregate listed through the notes join, it fails the same way and passes once the join is outer.
+Measured by: on the original instance (parked, no citation aggregate, U3H) the test fails at the baseline with U3H missing and passes after the read-contract change.

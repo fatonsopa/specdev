@@ -104,6 +104,10 @@ When reviewing a task against a contract, check that each cited field resolves t
 
 To review an edited criterion, give a reader only the edited task and ask the question its source answers, such as "What happens after a response is lost, and who may retry?". Compare the answer with the governing requirement and cite the words that carry each obligation. A missing or wrong answer points to the exact ambiguity to fix. A rewrite in a similar tone can still change an obligation, for example by making an optional retry required; reject it and name the changed obligation. Accept any clear wording that keeps every obligation.
 
+## Ready to start
+
+A project can check that a task is ready before anyone starts building it. In this repository, `scripts/linear/issue_ready.py check <issue>` runs that check. It reports the sections and "Measured by" measures this reference asks for, through `scripts/check_document.py`, together with the project's own readiness rules, each from the script that owns it. The rules live in those scripts, not in this reference.
+
 ## Sources
 
 - [Linear’s guide to creating issues](https://linear.app/docs/creating-issues)

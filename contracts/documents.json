@@ -43,7 +43,8 @@
           "labels": [
             "Acceptance criteria"
           ],
-          "required": true
+          "required": true,
+          "criteria": 1
         },
         {
           "id": "Relevant files",
@@ -144,7 +145,8 @@
           "labels": [
             "Verification"
           ],
-          "required": true
+          "required": true,
+          "criteria": 2
         },
         {
           "id": "Class and prevention",
