@@ -19,6 +19,8 @@ def invoke(work, output, prompt, model, schema_value, budget, grading=False):
     record = {'model': model, 'command_options': cmd[2:11], 'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}
     process_started = False
     try:
+        if os.environ.get("CLAUDECODE") or os.environ.get("CLAUDE_CODE_ENTRYPOINT"):
+            raise ValueError("Use the native Claude Code handoff for evaluation in a Claude Code session.")
         if budget is None:
             raise ValueError('Configure maximum CLI invocations and total runtime before live evaluation.')
         timeout = budget.reserve()
